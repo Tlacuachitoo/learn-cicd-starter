@@ -7,7 +7,7 @@ import (
 	"testing"
 )
 
-func TestGetAPI(t *testing.T) {
+func TestGetAPIKey(t *testing.T) {
 	tests := []struct {
 		key       string
 		value     string
@@ -33,32 +33,30 @@ func TestGetAPI(t *testing.T) {
 		},
 		{
 			key:       "Authorization",
-			value:     "Apikey xxxxxx",
+			value:     "ApiKey xxxxxx",
 			expect:    "xxxxxx",
 			expectErr: "not expecting an error",
 		},
 	}
 
 	for i, test := range tests {
-		t.Run(fmt.Sprintf("TestGetAPI Case #%v:", i), func(t *testing.T) {
+		t.Run(fmt.Sprintf("TestGetAPIKey Case #%v:", i), func(t *testing.T) {
 			header := http.Header{}
 			header.Add(test.key, test.value)
 
 			output, err := GetAPIKey(header)
-
 			if err != nil {
 				if strings.Contains(err.Error(), test.expectErr) {
 					return
 				}
-				t.Errorf("Error: TestGetAPI:%v\n", err)
+				t.Errorf("Unexpected: TestGetAPIKey:%v\n", err)
 				return
 			}
 
 			if output != test.expect {
-				t.Errorf("Error: TestGetAPI:%v\n", output)
+				t.Errorf("Unexpected: TestGetAPIKey:%s", output)
 				return
 			}
 		})
 	}
-
 }
