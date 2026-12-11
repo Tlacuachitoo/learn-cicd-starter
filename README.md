@@ -1,3 +1,5 @@
+![example workflow]https://github.com/Tlacuachitoo/learn-cicd-starter/actions/workflows/test2/badge.svg
+
 # learn-cicd-starter (Notely)
 
 This repo contains the starter code for the "Notely" application for the "Learn CICD" course on [Boot.dev](https://boot.dev).
